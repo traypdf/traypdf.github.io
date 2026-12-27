@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrayPDF: sign, shrink and join PDFs without uploading them</title>
+<meta name="description" content="An app for the PDF jobs you would otherwise take to a website. It does them on your own computer, and your file never leaves it. Preview for Mac, coming soon.">
+<meta name="theme-color" content="#09090b">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+
+<!-- The opening: the logo's animation from docs/brand, played once over the
+     page and then gone. The page is already there underneath. Where styles
+     or animations are off, it does not show at all. -->
+<div class="opening" aria-hidden="true" hidden>
+  <svg viewBox="0 0 212 64">
+    <g class="mark">
+      <g class="fall-in">
+        <path fill="none" stroke="#fdba74" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" d="M11 38v6a8 8 0 0 0 8 8h26a8 8 0 0 0 8-8v-6"/>
+        <rect class="flat" fill="#fafafa" x="21" y="41" width="22" height="4" rx="2"/>
+        <path class="one" fill="#fafafa" d="M24.5 17H36l7 7v17.5a3.5 3.5 0 0 1-3.5 3.5h-15a3.5 3.5 0 0 1-3.5-3.5v-21a3.5 3.5 0 0 1 3.5-3.5z"/>
+      </g>
+      <path class="two" fill="#fafafa" d="M24.5 5H36l7 7v17.5a3.5 3.5 0 0 1-3.5 3.5h-15a3.5 3.5 0 0 1-3.5-3.5v-21A3.5 3.5 0 0 1 24.5 5z"/>
+    </g>
+    <g class="name">
+      <path fill="#fafafa" d="M74.65 44.5V23.49H67.06V19.5H86.82V23.49H79.24V44.5ZM88.65 44.5V25.7H92.86L93.03 30.92L92.66 30.83Q93.08 28.13 94.26 26.91Q95.43 25.7 97.46 25.7H99.2V29.56H97.45Q96 29.56 95.05 29.98Q94.1 30.41 93.63 31.31Q93.15 32.2 93.15 33.67V44.5ZM107.42 44.92Q104.49 44.92 102.69 43.57Q100.89 42.22 100.89 39.79Q100.89 37.34 102.41 35.98Q103.92 34.61 107 34.01L113.25 32.79Q113.25 30.78 112.33 29.78Q111.41 28.77 109.63 28.77Q107.99 28.77 107.05 29.52Q106.12 30.27 105.79 31.69L101.21 31.46Q101.75 28.49 103.94 26.89Q106.12 25.28 109.63 25.28Q113.64 25.28 115.7 27.29Q117.75 29.31 117.75 33.08V39.93Q117.75 40.67 118.01 40.94Q118.27 41.22 118.79 41.22H119.39V44.5Q119.18 44.56 118.71 44.61Q118.24 44.65 117.76 44.65Q116.59 44.65 115.68 44.27Q114.77 43.88 114.26 42.96Q113.75 42.05 113.75 40.43L114.16 40.69Q113.86 41.93 112.94 42.89Q112.01 43.86 110.6 44.39Q109.18 44.92 107.42 44.92ZM108.35 41.64Q109.85 41.64 110.94 41.05Q112.04 40.46 112.64 39.4Q113.25 38.33 113.25 36.91V35.85L108.38 36.84Q106.88 37.13 106.22 37.76Q105.55 38.38 105.55 39.37Q105.55 40.45 106.28 41.04Q107.01 41.64 108.35 41.64ZM122.67 49.78V46.28H125.05Q125.98 46.28 126.43 46.01Q126.88 45.73 127.12 45.06L127.62 43.75H126.32L119.62 25.7H124.29L129.02 39.54L133.51 25.7H138.18L130.83 46.47Q130.21 48.23 129.07 49Q127.92 49.78 125.87 49.78Z"/>
+      <path fill="#fdba74" d="M140.7 44.5V19.5H150.36Q154.76 19.5 157.23 21.62Q159.7 23.74 159.7 27.47Q159.7 29.94 158.58 31.76Q157.46 33.57 155.37 34.53Q153.28 35.5 150.36 35.5H145.27V44.5ZM145.27 31.51H150.15Q152.49 31.51 153.74 30.49Q154.99 29.47 154.99 27.47Q154.99 25.5 153.74 24.5Q152.5 23.49 150.15 23.49H145.27ZM163.01 44.5V19.5H171.33Q177.32 19.5 180.54 22.76Q183.76 26.02 183.76 32.04Q183.76 38.02 180.59 41.26Q177.42 44.5 171.54 44.5ZM167.59 40.51H171.33Q175.23 40.51 177.13 38.41Q179.03 36.31 179.03 32.02Q179.03 27.69 177.13 25.59Q175.23 23.49 171.33 23.49H167.59ZM186.88 44.5V19.5H203.61V23.49H188.97L191.45 20.93V32.39L188.97 30.32H202.97V34.25H188.97L191.45 32.18V44.5Z"/>
+    </g>
+  </svg>
+</div>
+
+<header class="top wrap">
+  <img src="img/logo.svg" alt="TrayPDF" width="132" height="40">
+</header>
+
+<main id="main">
+
+<section class="hero wrap">
+  <h1><span>Sign it, shrink it, join it.</span> <span>Don’t upload it.</span></h1>
+  <div class="lead">
+    <p>An app for the PDF jobs you would otherwise take to a website.</p>
+    <div class="act">
+      <!-- DOWNLOAD PLACEHOLDER. This is the only place the download appears.
+           When there is something to download, replace the <p> below with:
+           <a class="get" href="ADDRESS-OF-THE-INSTALLER">Download the preview for Mac</a>
+           and take "coming soon" out of the description at the top of this file. -->
+      <p class="get">Preview for Mac, coming soon</p>
+      <a href="#today">See where it stands today</a>
+    </div>
+  </div>
+</section>
+
+<figure class="tray">
+  <img src="img/window.webp" width="2560" height="1600" fetchpriority="high"
+       alt="The TrayPDF window. A four-page lease is open at its last page, with a signature drawn on the tenant’s line. Two lines of page 1 are blacked out in the small picture of it. A panel on the right says what was done last, a signature on page 4, and has a button to export.">
+  <figcaption>The tray is your computer. Your file stays in it.</figcaption>
+</figure>
+
+<section class="wrap jobs">
+  <h2>For the papers you wouldn’t hand to a stranger</h2>
+  <div class="panels">
+
+    <article class="panel peach sign">
+      <div class="art">
+        <div class="sheet">
+          <img src="img/foot.webp" width="1500" height="1062" loading="lazy" alt="The foot of a lease, with “T Wren” signed by hand above the tenant’s name.">
+          <svg class="ink" viewBox="0 0 1500 1062" aria-hidden="true"><g transform="translate(826 561) scale(1.5)">
+            <path pathLength="1" d="M18 30C21.7 29 31.3 25.3 40 24C48.7 22.7 60 23.3 70 22C80 20.7 95 17 100 16"/>
+            <path pathLength="1" d="M62 22C61.3 25.8 60 37 58 45C56 53 52.7 63.2 50 70C47.3 76.8 44.7 83 42 86C39.3 89 35.3 87.7 34 88"/>
+            <path pathLength="1" d="M104 40C104.7 43.7 106 55 108 62C110 69 113 81.3 116 82C119 82.7 123 72.3 126 66C129 59.7 131.7 44 134 44C136.3 44 137.3 59.7 140 66C142.7 72.3 146.7 82.7 150 82C153.3 81.3 157.5 68.7 160 62C162.5 55.3 163.7 43.7 165 42C166.3 40.3 166.5 49.5 168 52C169.5 54.5 172.8 52.3 174 57C175.2 61.7 174.3 78.5 175 80C175.7 81.5 176.3 69.8 178 66C179.7 62.2 182.8 58 185 57C187.2 56 189.2 57.5 191 60C192.8 62.5 194 69.8 196 72C198 74.2 200.3 74.7 203 73C205.7 71.3 210.5 65.5 212 62C213.5 58.5 213.5 53.3 212 52C210.5 50.7 204.8 51 203 54C201.2 57 199.8 65.7 201 70C202.2 74.3 206.2 80 210 80C213.8 80 220.7 74.3 224 70C227.3 65.7 228.7 52.7 230 54C231.3 55.3 230.7 77 232 78C233.3 79 235.3 64 238 60C240.7 56 245.7 51.7 248 54C250.3 56.3 249.3 70.3 252 74C254.7 77.7 257.7 78.3 264 76C270.3 73.7 285.7 62.7 290 60"/>
+          </g></svg>
+        </div>
+      </div>
+      <div class="say">
+        <h3>Sign it</h3>
+        <p>Draw it, type it, or use a photo of it.</p>
+      </div>
+    </article>
+
+    <article class="panel light private">
+      <div class="say">
+        <h3>Black out what’s private</h3>
+        <p>In the copy you save, nothing is left under the bar. Only what you mark is hidden.</p>
+      </div>
+      <div class="art">
+        <div class="sheet">
+          <img src="img/private-before.webp" width="1500" height="1317" loading="lazy" alt="">
+          <img class="after" src="img/private.webp" width="1500" height="1317" loading="lazy" alt="A lease. The tenant’s date of birth and bank account are solid black bars.">
+        </div>
+      </div>
+    </article>
+
+    <article class="panel find">
+      <div class="say">
+        <h3>Find a word in a scan</h3>
+        <p>TrayPDF reads the words in the photo. On a Mac only.</p>
+        <img class="bar" src="img/find-bar.webp" width="860" height="88" loading="lazy" alt="The search bar, with “appointment” typed in it. It says 1 of 2, page 1.">
+      </div>
+      <div class="art">
+        <div class="sheet">
+          <img src="img/letter-before.webp" width="1500" height="1274" loading="lazy" alt="">
+          <img class="after" src="img/letter-found.webp" width="1500" height="1274" loading="lazy" alt="A scanned letter from a surgery. The word “appointment” is lit up in both places where it appears.">
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- A drawn photo, used four times below. -->
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <symbol id="photo" viewBox="0 0 60 45">
+    <path fill="#3f3f46" d="M0 0h60v45H0z"/><circle fill="#fdba74" cx="44" cy="14" r="6"/>
+    <path fill="#a1a1aa" d="M0 45V30l16-13 15 14 9-7 20 15v6z"/><path fill="#71717a" d="M0 45v-6l20-8 40 11v3z"/>
+  </symbol>
+</svg>
+
+<section class="everyday">
+  <div class="wrap">
+    <h2>And the everyday ones</h2>
+    <div class="tiles">
+      <figure>
+        <div class="art shrink" aria-hidden="true"><span><img src="img/letter.webp" width="560" height="793" loading="lazy" alt="">1.4 MB</span><svg class="to" viewBox="0 0 28 24"><path d="M3 12h21M16 4l8 8-8 8"/></svg><span><img src="img/letter.webp" width="560" height="793" loading="lazy" alt="">164 KB</span></div>
+        <figcaption><b>Shrink</b> Scans and photos</figcaption>
+      </figure>
+      <figure>
+        <div class="art join" aria-hidden="true"><span class="stack"><img src="img/lease-3.webp" width="560" height="793" loading="lazy" alt=""><img src="img/lease-2.webp" width="560" height="793" loading="lazy" alt=""><img src="img/lease-1.webp" width="800" height="1132" loading="lazy" alt=""></span><svg class="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg><img src="img/invoice.webp" width="560" height="793" loading="lazy" alt=""></div>
+        <figcaption><b>Join</b> Two files, one PDF</figcaption>
+      </figure>
+      <figure>
+        <div class="art split" aria-hidden="true"><img src="img/lease-1.webp" width="800" height="1132" loading="lazy" alt=""><img src="img/lease-2.webp" width="560" height="793" loading="lazy" alt=""><svg viewBox="0 0 6 100" preserveAspectRatio="none"><path d="M3 4v92"/></svg><img src="img/lease-3.webp" width="560" height="793" loading="lazy" alt=""></div>
+        <figcaption><b>Split</b> Cut where you say</figcaption>
+      </figure>
+      <figure>
+        <div class="art lock" aria-hidden="true"><img src="img/lease-1.webp" width="800" height="1132" loading="lazy" alt=""><svg viewBox="0 0 24 24"><path d="M7 11V7.5a5 5 0 0 1 10 0V11"/><rect x="3.5" y="10.5" width="17" height="12" rx="3"/></svg></div>
+        <figcaption><b>Lock or unlock</b> With a password you know</figcaption>
+      </figure>
+      <figure>
+        <div class="art photos" aria-hidden="true"><span class="prints"><svg class="photo" viewBox="0 0 60 45"><use href="#photo"/></svg><svg class="photo" viewBox="0 0 60 45"><use href="#photo"/></svg></span><svg class="to" viewBox="0 0 28 24"><path d="M3 12h21M16 4l8 8-8 8"/></svg><span class="stack"><span class="paper"><svg class="photo" viewBox="0 0 60 45"><use href="#photo"/></svg></span><span class="paper"><svg class="photo" viewBox="0 0 60 45"><use href="#photo"/></svg></span></span></div>
+        <figcaption><b>Photos to PDF</b> A page for each</figcaption>
+      </figure>
+      <figure>
+        <div class="art order" aria-hidden="true"><img src="img/lease-2.webp" width="560" height="793" loading="lazy" alt=""><img src="img/invoice.webp" width="560" height="793" loading="lazy" alt=""><img src="img/lease-3.webp" width="560" height="793" loading="lazy" alt=""></div>
+        <figcaption><b>Rearrange</b> Turn, move or delete pages</figcaption>
+      </figure>
+    </div>
+    <p>Also: forms, page numbers, crooked scans, comparing two files, and the same steps on a whole pile of them.</p>
+  </div>
+</section>
+
+<section class="wrap why">
+  <h2>Nobody can lose a file you never sent them</h2>
+  <div class="panels">
+    <article class="panel away">
+      <div class="art" aria-hidden="true"><img src="img/lease-1.webp" width="800" height="1132" loading="lazy" alt=""><img src="img/lease-1.webp" width="800" height="1132" loading="lazy" alt=""><img src="img/lease-1.webp" width="800" height="1132" loading="lazy" alt=""><img src="img/lease-1.webp" width="800" height="1132" loading="lazy" alt=""></div>
+      <div class="say">
+        <h3>Many PDF websites</h3>
+        <p>A copy goes to their computer. What happens to it is up to them.</p>
+      </div>
+    </article>
+    <article class="panel peach stays">
+      <div class="art" aria-hidden="true">
+        <svg viewBox="4 0 56 56">
+          <rect x="21" y="41" width="22" height="4" rx="2" fill="#fafafa"/>
+          <image href="img/lease-1.webp" x="21" y="3.8" width="21" height="29.7" transform="rotate(-11 32 19)"/>
+          <path d="M11 38v6a8 8 0 0 0 8 8h26a8 8 0 0 0 8-8v-6"/>
+        </svg>
+      </div>
+      <div class="say">
+        <h3>TrayPDF</h3>
+        <p>It stays on yours. No account, and nowhere to upload to.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="wrap original">
+  <div class="panel">
+    <div class="say">
+      <h2>Your original stays exactly as it was</h2>
+      <p>You get a copy when you ask for one.</p>
+    </div>
+    <div class="art">
+      <figure>
+        <figcaption>Lease agreement.pdf</figcaption>
+        <img src="img/lease-1.webp" width="800" height="1132" loading="lazy" alt="Page 1 of a lease. The tenant’s date of birth and bank account can be read.">
+      </figure>
+      <figure>
+        <figcaption>Lease agreement (edited).pdf</figcaption>
+        <img src="img/lease-1-edited.webp" width="800" height="1132" loading="lazy" alt="The same page in the copy. The date of birth and bank account are solid black bars.">
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="wrap today" id="today" tabindex="-1">
+  <h2>Where it stands today</h2>
+  <dl>
+    <div class="now"><dt>Macs with Apple silicon</dt><dd>An early preview, tested on one Mac</dd></div>
+    <div><dt>Windows and Linux</dt><dd>Planned, never run there yet</dd></div>
+    <div><dt>Word and Excel files</dt><dd>Not built</dd></div>
+  </dl>
+  <details>
+    <summary>The small print</summary>
+    <ul>
+      <li>Look over a copy before you rely on it. TrayPDF has mostly been tried with sample files.</li>
+      <li>A signature is ink on the page, not a digital certificate.</li>
+      <li>A page with something blacked out is saved as a picture. If the same words are somewhere else in the file, mark them there too.</li>
+      <li>Words in scans are read in English and other Western European languages. It can misread a word.</li>
+      <li>Shrinking works on photos and scans. A file that is all text gains nothing from it. The sizes above are of the scanned letter on this page, and the two pages are drawn to that scale.</li>
+      <li>If the copy can’t keep something the original had, TrayPDF tells you what.</li>
+      <li>The app is not signed with Apple yet. macOS will refuse to open it the first time, until you allow it in System Settings, under Privacy &amp; Security.</li>
+      <li>Intel Macs have not been tried.</li>
+    </ul>
+  </details>
+</section>
+
+</main>
+
+<footer class="wrap">
+  <p>This page loads nothing from anyone else’s server. No cookies, no tracking. GitHub hosts this page and logs visits for security.</p>
+  <p>The screenshots are of the real app. The people and papers in them are made up.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,324 @@
+/* The app's own greys (src/styles.css) and typeface. The logo's peach is used
+   for one thing only, the tray, plus the focus ring. */
+@font-face {
+  font-family: Geist;
+  src: url(fonts/geist-latin-wght-normal.woff2) format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  --background: #09090b;
+  --foreground: #fafafa;
+  --subtle: #d4d4d8;
+  --muted: #a1a1aa;
+  --line: #27272a;
+  --line-strong: #52525b;
+  --brand: #fdba74;
+  --ink: #18181b;
+  --side: clamp(20px, 5vw, 80px);
+  --gap: clamp(80px, 9vw, 136px);
+  color-scheme: dark;
+}
+*, ::before, ::after { box-sizing: border-box; }
+* { margin: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--background);
+  color: var(--subtle);
+  font: 400 1.125rem/1.55 Geist, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-wrap: break-word;
+}
+img { display: block; max-width: 100%; }
+h1, h2, h3, dt, th[scope="row"] { color: var(--foreground); }
+h2, h3 { text-wrap: balance; }
+h1 { font-size: clamp(2.625rem, 6.9vw, 6.5rem); font-weight: 600; line-height: 0.98; letter-spacing: -0.045em; }
+h2 { font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 600; line-height: 1.05; letter-spacing: -0.035em; max-width: 17em; }
+h3 { font-size: 1.625rem; font-weight: 600; line-height: 1.15; letter-spacing: -0.02em; }
+p { max-width: 62ch; text-wrap: pretty; }
+a { color: var(--foreground); text-underline-offset: 0.25em; text-decoration-color: var(--muted); }
+a:hover { text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 4px; border-radius: 4px; }
+[tabindex="-1"]:focus { outline: none; }
+
+.wrap { width: 100%; max-width: 1440px; margin-inline: auto; padding-inline: var(--side); }
+.small { font-size: 1rem; color: var(--muted); }
+.skip { position: absolute; left: var(--side); top: -80px; z-index: 2; padding: 10px 16px; background: var(--foreground); color: var(--background); }
+.skip:focus { top: 12px; }
+
+.top { padding-block: 24px; }
+
+/* The logo's animation over the page. The movement is that of
+   docs/brand/logo-animation.html, which takes 5 s a round; here a round is
+   3 s, the name has appeared after 1.9, and the page is in view at 2.5.
+   Hidden is the resting state, so a page where nothing moves is not covered. */
+.opening {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  background: var(--background);
+  visibility: hidden;
+  animation: opening 2.5s linear;
+}
+.opening svg { width: min(74vw, 720px); overflow: visible; }
+.opening g, .opening path, .opening rect { animation: 3s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.opening .mark { animation-name: mark; }
+.opening .fall-in { animation-name: tray; }
+.opening .flat { animation-name: flat; }
+.opening .one { animation-name: one; transform-origin: 32px 45px; }
+.opening .two { animation-name: two; transform-origin: 32px 19px; }
+.opening .name { animation-name: name; }
+/* Someone who starts with the keyboard is not kept waiting for it. */
+body:has(:focus-visible) .opening { display: none; }
+@keyframes opening {
+  0%, 86% { visibility: visible; opacity: 1; }
+  100% { visibility: visible; opacity: 0; }
+}
+@keyframes mark {
+  0%, 46% { transform: translateX(74px); }
+  58%, 100% { transform: none; }
+}
+@keyframes tray {
+  0% { opacity: 0; transform: translateY(8px); }
+  8% { opacity: 1; transform: none; }
+  17.5% { transform: none; animation-timing-function: ease-out; }
+  20% { transform: translateY(3px); }
+  26% { transform: none; }
+  37% { transform: none; animation-timing-function: ease-out; }
+  39.5% { transform: translateY(1.2px); }
+  45%, 100% { opacity: 1; transform: none; }
+}
+@keyframes one {
+  0%, 8% { opacity: 0; transform: translateY(-62px); animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6); }
+  10% { opacity: 1; }
+  17.5% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1); }
+  23% { opacity: 0.5; transform: scaleY(0.143); }
+  23.1%, 100% { opacity: 0; transform: scaleY(0.143); }
+}
+@keyframes flat {
+  0%, 23% { opacity: 0; }
+  23.1%, 100% { opacity: 0.5; }
+}
+@keyframes two {
+  0%, 26% { opacity: 0; transform: translateY(-62px) rotate(16deg); animation-timing-function: cubic-bezier(0.45, 0, 0.7, 0.7); }
+  29% { opacity: 1; }
+  37.5% { opacity: 1; transform: translateY(2px) rotate(-17deg); animation-timing-function: ease-in-out; }
+  43% { transform: translateY(-2px) rotate(-7.5deg); animation-timing-function: ease-in-out; }
+  48.5% { transform: translateY(0.4px) rotate(-12.2deg); animation-timing-function: ease-in-out; }
+  54%, 100% { opacity: 1; transform: rotate(-11deg); }
+}
+@keyframes name {
+  0%, 50.5% { opacity: 0; transform: translateX(-10px); clip-path: inset(-10% 100% -10% 0); }
+  62%, 100% { opacity: 1; transform: none; clip-path: inset(-10% 0 -10% 0); }
+}
+
+/* The top of the page */
+.hero { padding-top: clamp(16px, 2vw, 32px); }
+.hero h1 span { display: block; }
+.lead { display: grid; gap: 28px; margin-top: clamp(24px, 3vw, 40px); }
+.lead p { max-width: 33em; }
+.act { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
+.get { padding: 12px 20px; border: 1px solid var(--line-strong); border-radius: 8px; color: var(--foreground); font-weight: 500; line-height: 1.4; }
+a.get { border-color: var(--foreground); background: var(--foreground); color: var(--background); text-decoration: none; }
+a.get:hover { background: var(--subtle); }
+
+/* The app's icon, with the app's window as its sheet of paper. */
+.tray {
+  --arm: clamp(12px, 3.2vw, 44px);
+  --air: clamp(6px, 1.2vw, 18px);
+  --lip: clamp(76px, 8vw, 112px);
+  position: relative;
+  width: calc(100% - 2 * clamp(10px, 3vw, 48px));
+  max-width: 1400px;
+  margin: clamp(40px, 4vw, 56px) auto 0;
+  padding: 0 calc(var(--arm) + var(--air)) var(--lip);
+}
+.tray::before, .tray::after { content: ""; position: absolute; top: 36%; }
+.tray::before { inset-inline: 0; bottom: 0; background: var(--brand); border-radius: clamp(24px, 4vw, 56px); }
+.tray::after { inset-inline: var(--arm); bottom: calc(var(--lip) - var(--air)); background: var(--background); border-radius: 0 0 14px 14px; }
+.tray img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: auto;
+  border-radius: clamp(6px, 0.9vw, 12px);
+  box-shadow: 0 0 0 1px #3f3f46;
+  /* It starts as the opening lifts, so that the window drops into its tray. */
+  animation: settle 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 2.15s both;
+}
+.tray figcaption {
+  position: absolute;
+  inset: auto var(--arm) 0;
+  height: calc(var(--lip) - var(--air));
+  display: grid;
+  place-items: center;
+  z-index: 1;
+  color: #18181b;
+  font-size: clamp(1.0625rem, 2vw, 1.625rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  text-align: center;
+  text-wrap: balance;
+}
+@keyframes settle { from { transform: translateY(-56px); } }
+
+/* Below the opening, everything is made of what the logo is made of: ink,
+   white paper and the peach tray. A panel is a surface with paper lying on
+   it. Sizes in cqi are parts of a panel's width, so that the paper keeps its
+   place at any size. Panels clip and do not scroll: "hidden" would make each
+   one a scroller, and the scroll-driven parts would follow that instead. */
+.jobs, .everyday, .why, .original, .today { margin-top: var(--gap); }
+.panels { display: grid; gap: clamp(12px, 1.6vw, 24px); margin-top: clamp(28px, 4vw, 56px); }
+.panel { position: relative; display: flex; flex-direction: column; overflow: clip; border-radius: clamp(20px, 2.4vw, 36px); background: var(--ink); container-type: inline-size; }
+.panel .say { padding: clamp(24px, 3vw, 44px); }
+.panel h3 { font-size: clamp(1.75rem, 3vw, 2.75rem); letter-spacing: -0.035em; line-height: 1.05; }
+.panel p { max-width: 28em; margin-top: 10px; }
+.peach, .light { color: #3f3f46; }
+.peach { background: var(--brand); }
+.light { background: #d4d4d8; }
+:is(.peach, .light, .everyday) :is(h2, h3, b) { color: var(--ink); }
+
+.sheet { position: absolute; display: grid; background: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / 0.25), 0 18px 50px rgb(0 0 0 / 0.28); }
+.sheet > * { grid-area: 1 / 1; width: 100%; height: auto; }
+
+.sign .art { position: relative; flex: 1; min-height: 62cqi; }
+.sign .sheet { bottom: 4cqi; left: -7cqi; width: 114cqi; rotate: -4deg; }
+.ink { fill: none; stroke: #000; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
+.ink path { stroke-dasharray: 1 1; }
+
+.private .art { position: relative; flex: 1; min-height: 78cqi; }
+.private .sheet { top: 2cqi; left: 9cqi; width: 108cqi; rotate: 3deg; }
+
+.find .art { position: relative; height: 72cqi; }
+.find .sheet { top: -6cqi; left: 6cqi; width: 104cqi; rotate: 1.5deg; }
+.bar { position: relative; z-index: 1; width: min(100%, 430px); height: auto; margin-top: 28px; border-radius: 12px; box-shadow: 0 0 0 1px #52525b, 0 18px 50px rgb(0 0 0 / 0.5); }
+
+/* The job is done as the panel scrolls into view: the pen writes, the bars
+   are drawn. Browsers without this show it done. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .panel { view-timeline: --panel; }
+    .after { animation: do linear both; animation-timeline: --panel; animation-range: cover 38% cover 58%; }
+    .ink path { animation: write linear both; animation-timeline: --panel; animation-range: cover 34% cover 38%; }
+    .ink path:nth-child(2) { animation-range: cover 38% cover 42%; }
+    .ink path:nth-child(3) { animation-range: cover 42% cover 58%; }
+  }
+}
+@keyframes do {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+/* Starts just past the end of the line, or its round cap would show as a dot. */
+@keyframes write {
+  from { stroke-dashoffset: 1.05; visibility: hidden; }
+  1% { visibility: visible; }
+  to { stroke-dashoffset: 0; }
+}
+
+/* The everyday jobs, on one sheet of light: real pages, and one peach mark each */
+figure { margin: 0; }
+.everyday { padding-block: clamp(64px, 8vw, 120px); background: #f4f4f5; color: #3f3f46; }
+.tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(40px, 6vw, 88px) clamp(20px, 5vw, 80px); margin-top: clamp(32px, 5vw, 72px); }
+.tiles figure { container-type: inline-size; }
+.tiles figcaption { margin-top: 20px; text-align: center; text-wrap: balance; }
+.tiles b { display: block; font-size: clamp(1.25rem, 2vw, 1.625rem); font-weight: 600; letter-spacing: -0.025em; }
+.tiles .art { display: flex; align-items: center; justify-content: center; gap: 5cqi; height: 72cqi; }
+.tiles .art > * { flex: none; }
+.tiles img, .paper { width: 34cqi; height: auto; border-radius: 0.6cqi; background: #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.07), 0 1.2cqi 4cqi rgb(0 0 0 / 0.16); }
+.tiles .art > svg { width: 13cqi; fill: none; stroke: var(--brand); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+/* The two sheets are to scale: their areas are as 1.4 MB is to 164 KB. */
+.shrink span { display: grid; gap: 2.5cqi; justify-items: center; color: var(--ink); font-size: max(0.8125rem, 4.4cqi); font-weight: 600; line-height: 1; }
+.shrink span:first-child img { width: 43cqi; }
+.shrink span:last-child img { width: 14.7cqi; }
+.stack { display: grid; }
+.stack > * { grid-area: 1 / 1; }
+.stack > :first-child { translate: 5cqi -4cqi; rotate: 5deg; }
+.stack > :last-child { z-index: 1; }
+.join img:nth-child(2) { translate: 2.5cqi -2cqi; rotate: 2deg; }
+.tiles .plus { width: 11cqi; margin-left: 3cqi; }
+.split { gap: 2.5cqi; }
+.split img { width: 26cqi; }
+.tiles .split svg { width: 3cqi; height: 58cqi; margin-inline: 1cqi; stroke-width: 3; stroke-dasharray: 6 8; }
+.tiles .lock { display: grid; place-content: center; }
+.lock > * { grid-area: 1 / 1; }
+.lock img { width: 45cqi; filter: blur(0.9cqi); }
+.tiles .lock svg { z-index: 1; width: 27cqi; place-self: center; stroke-width: 3.4; }
+.lock rect { fill: var(--brand); stroke: none; }
+.photo { display: block; }
+.prints { display: grid; }
+.prints .photo { width: 32cqi; border: 1.4cqi solid #fff; border-radius: 0.6cqi; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.07), 0 1.2cqi 4cqi rgb(0 0 0 / 0.16); rotate: -7deg; }
+.prints .photo + .photo { margin-top: -3cqi; translate: 3cqi 0; rotate: 5deg; }
+.paper { display: grid; place-items: center; width: 33cqi; aspect-ratio: 560 / 793; }
+.paper .photo { width: 27cqi; }
+.tiles .order { gap: 0; translate: -3cqi; }
+.order img { width: 28cqi; }
+.order img:nth-child(1) { rotate: -5deg; }
+.order img:nth-child(2) { z-index: 1; translate: -1cqi -6cqi; rotate: 2deg; }
+.order img:nth-child(3) { translate: 3cqi 4cqi; rotate: 90deg; }
+.everyday p { margin: clamp(48px, 6vw, 88px) auto 0; text-align: center; }
+
+/* Where the file goes */
+.why .art { position: relative; height: 66cqi; }
+.away img { position: absolute; width: 32cqi; height: auto; background: #fff; }
+.away img:nth-child(1) { left: 9cqi; top: 15cqi; rotate: -6deg; }
+.away img:nth-child(2) { left: 39cqi; top: 9cqi; rotate: 5deg; scale: 0.8; opacity: 0.55; }
+.away img:nth-child(3) { left: 63cqi; top: -2cqi; rotate: 14deg; scale: 0.62; opacity: 0.28; }
+.away img:nth-child(4) { left: 80cqi; top: -14cqi; rotate: 22deg; scale: 0.46; opacity: 0.14; }
+.stays svg { display: block; height: 62cqi; margin: 4cqi auto 0; overflow: visible; }
+.stays svg path { fill: none; stroke: var(--ink); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.stays image { filter: drop-shadow(0 0.5px 1.5px rgb(0 0 0 / 0.3)); }
+
+/* The original and the copy, running off the foot of the panel */
+.original h2 { font-size: clamp(2rem, 3.6vw, 3.25rem); }
+.original .art { display: grid; grid-template-columns: 1fr 1fr; gap: 5cqi; height: 62cqi; padding-inline: clamp(24px, 3vw, 44px); }
+.original figcaption { overflow: hidden; margin-bottom: 14px; color: var(--foreground); font-size: 1rem; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+.original figure { min-width: 0; }
+.original img { width: 100%; height: auto; }
+
+.today dl { margin-top: clamp(28px, 4vw, 56px); }
+.today dl div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 32px; padding-block: clamp(18px, 2.4vw, 32px); border-top: 1px solid var(--line); }
+.today dl div:last-child { border-bottom: 1px solid var(--line); }
+.today dt { color: var(--muted); font-size: clamp(1.5rem, 3.4vw, 2.75rem); font-weight: 600; letter-spacing: -0.035em; line-height: 1.1; }
+.today dd { color: var(--muted); }
+.today .now dt { color: var(--foreground); }
+.today .now dd { color: var(--brand); }
+details { margin-top: clamp(32px, 4vw, 48px); }
+summary { width: fit-content; color: var(--foreground); cursor: pointer; }
+details ul { display: grid; gap: 12px; max-width: 66ch; margin-top: 20px; padding-left: 1.2em; }
+
+footer { margin-top: var(--gap); padding-block: 40px 56px; font-size: 1rem; color: var(--muted); }
+footer p + p { margin-top: 8px; }
+
+@media (max-width: 599px) {
+  body { font-size: 1.0625rem; }
+  /* The whole window would be too small to make out, so show the page in it. */
+  .tray img { aspect-ratio: 4 / 5; object-fit: cover; object-position: 45% 50%; }
+  .tiles figcaption { font-size: 1rem; line-height: 1.4; }
+  .original .art { height: 68cqi; }
+}
+@media (max-width: 1099px) {
+  .original figcaption { display: grid; align-items: end; min-height: 2.8em; font-size: 0.8125rem; line-height: 1.4; white-space: normal; }
+}
+@media (min-width: 720px) {
+  .jobs .panels { grid-template-columns: 7fr 5fr; }
+  .find { grid-column: 1 / -1; flex-direction: row; height: clamp(290px, 40vw, 600px); }
+  .find .say { flex: 0 0 38%; align-self: center; }
+  .find .art { flex: 1; height: auto; }
+  .find .sheet { top: -5cqi; left: 2cqi; width: 61cqi; }
+  .bar { width: 38cqi; max-width: none; }
+  .why .panels { grid-template-columns: 1fr 1fr; }
+  .tiles { grid-template-columns: repeat(3, 1fr); }
+  .original .panel { flex-direction: row; height: clamp(290px, 40vw, 580px); }
+  .original .say { flex: 0 0 36%; align-self: center; }
+  .original .art { flex: 1; gap: 3cqi; height: auto; padding: clamp(32px, 4vw, 64px) clamp(24px, 3vw, 44px) 0 0; }
+}
+@media (min-width: 900px) {
+  .lead { grid-template-columns: 1fr auto; align-items: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .opening { display: none; }
+  .tray img { animation: none; }
+}
